@@ -28,8 +28,27 @@
                     <NDivider />
 
                     <div class="info-section">
-                        <h3>Система готова к работе</h3>
-                        <p>Здесь будет отображаться основная информация и статистика.</p>
+                        <h3>Разделы системы</h3>
+                        <NGrid :x-gap="16" :y-gap="16" :cols="3">
+                            <NGridItem>
+                                <NCard hoverable class="section-card" @click="router.push('/projects')">
+                                    <h4>Сметы</h4>
+                                    <p>Управление проектами и сметами</p>
+                                </NCard>
+                            </NGridItem>
+                            <NGridItem>
+                                <NCard hoverable class="section-card" @click="router.push('/clients')">
+                                    <h4>Клиенты</h4>
+                                    <p>База клиентов компании</p>
+                                </NCard>
+                            </NGridItem>
+                            <NGridItem>
+                                <NCard hoverable class="section-card" @click="router.push('/work-objects')">
+                                    <h4>Объекты работ</h4>
+                                    <p>Места проведения работ</p>
+                                </NCard>
+                            </NGridItem>
+                        </NGrid>
                     </div>
                 </NSpace>
             </NCard>
@@ -39,7 +58,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { NCard, NButton, NSpace, NDivider, useMessage } from "naive-ui";
+import { NCard, NButton, NSpace, NDivider, NGrid, NGridItem, useMessage } from "naive-ui";
 import { useRouter } from "vue-router";
 import { useSessionStore } from "@/entities/session";
 import { useCompanyStore } from "@/entities/company";
@@ -126,12 +145,32 @@ async function handleLogout() {
 .info-section {
     h3 {
         font-size: 16px;
-        margin-bottom: var(--spacing-sm);
+        margin-bottom: var(--spacing-md);
         color: #333;
     }
 
     p {
         color: #666;
+    }
+}
+
+.section-card {
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    h4 {
+        font-size: 18px;
+        margin-bottom: var(--spacing-xs);
+        color: var(--primary-color);
+    }
+
+    p {
+        color: #666;
+        font-size: 14px;
     }
 }
 </style>

@@ -5,7 +5,7 @@ import { authGuard, guestGuard } from "@/entities/session";
 const routes: RouteRecordRaw[] = [
     {
         path: "/",
-        redirect: "/login",
+        redirect: "/dashboard",
     },
     {
         path: "/login",
@@ -23,6 +23,24 @@ const routes: RouteRecordRaw[] = [
         path: "/dashboard",
         name: "dashboard",
         component: () => import("@/pages/dashboard"),
+        beforeEnter: authGuard,
+    },
+    {
+        path: "/clients",
+        name: "clients",
+        component: () => import("@/pages/clients"),
+        beforeEnter: authGuard,
+    },
+    {
+        path: "/work-objects",
+        name: "work-objects",
+        component: () => import("@/pages/work-objects"),
+        beforeEnter: authGuard,
+    },
+    {
+        path: "/projects",
+        name: "projects",
+        component: () => import("@/pages/projects"),
         beforeEnter: authGuard,
     },
     {

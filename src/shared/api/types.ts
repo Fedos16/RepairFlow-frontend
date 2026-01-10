@@ -94,3 +94,75 @@ export interface Permission {
   name: string
   description: string
 }
+
+// Client types
+export interface Client {
+  id: string
+  companyId: string
+  firstName: string
+  lastName?: string
+  middleName?: string
+  phone: string
+  email?: string
+  description?: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CreateClientDto {
+  firstName: string
+  lastName?: string
+  middleName?: string
+  phone: string
+  email?: string
+  description?: string
+}
+
+export interface UpdateClientDto extends Partial<CreateClientDto> {}
+
+// WorkObject types
+export interface WorkObject {
+  id: string
+  companyId: string
+  name: string
+  address: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CreateWorkObjectDto {
+  name: string
+  address: string
+}
+
+export interface UpdateWorkObjectDto extends Partial<CreateWorkObjectDto> {}
+
+// Project types
+export type ProjectStatus = 'DRAFT' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
+
+export interface Project {
+  id: string
+  companyId: string
+  name: string
+  description?: string
+  address?: string
+  status: ProjectStatus
+  clientId?: string
+  client?: Client
+  objectId?: string
+  object?: WorkObject
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CreateProjectDto {
+  name: string
+  description?: string
+  address?: string
+  clientId?: string
+  objectId?: string
+}
+
+export interface UpdateProjectDto extends Partial<CreateProjectDto> {
+  status?: ProjectStatus
+}
